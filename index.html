@@ -59,7 +59,10 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
 .stat span{color:var(--mute)}
 
 /* news */
-.news{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.news{list-style:none;margin:0;padding:0 8px 0 0;display:grid;gap:2px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.newsbox{position:relative}
+.newsbox.more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.newshint{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
 .news time{font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}
 .news .up{display:inline-block;margin-left:8px;font-size:13px;padding:0 8px;border-radius:999px;background:var(--tang);color:#fff;font-weight:500}
@@ -149,7 +152,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
 <section id="news">
  <div class="wrap">
   <h2>News</h2>
-  <ul class="news">
+  <div class="newsbox" id="newsbox"><ul class="news" id="newslist" tabindex="0" aria-label="News, scrollable">
    <li><time datetime="2026-12-25">2026.12.25</time><div><strong>Global Project Co-Design Lab</strong> with VKU (Vietnam) and KMUTNB (Thailand). <span class="org">JEJU GLOCAL UNIVERSITY PROJECT</span><span class="up">Upcoming</span></div></li>
    <li><time datetime="2026-12-18">2026.12.18</time><div><strong>Project Lab outcome presentation</strong> <span class="org">RISE Anchor</span><span class="up">Upcoming</span></div></li>
    <li><time datetime="2026-11-30">2026.11.30</time><div>Published the book <strong>Computer Graphics</strong> (ISBN 979-11-87325-72-7).</div></li>
@@ -164,7 +167,8 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
    <li><time datetime="2026-04-05">2026.04.05</time><div>Proposal: <strong>2026 Digital Saessak Program (Saessak B)</strong> with Soongsil Univ. and Elline <span class="org">KOFAC</span> <span class="ok">Selected</span></div></li>
    <li><time datetime="2026-03-27">2026.03.27</time><div>Proposal: <strong>Jeju Tourism Boost-up AI Content Studio</strong> <span class="org">KOCCA</span> <span class="ok">Selected</span></div></li>
    <li><time datetime="2026-03-20">2026.03.20</time><div>Proposal: <strong>World Friends Korea IT Volunteers Joint Overseas Dispatch</strong> <span class="org">NIA</span> <span class="ok">Selected</span></div></li>
-  </ul>
+  </ul></div>
+  <p class="newshint" id="newshint">Scroll for more news</p>
  </div>
 </section>
 
@@ -280,5 +284,16 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
 </section>
 
 <footer>© 2026 DongHo Yang · Built with GitHub Pages</footer>
+<script>
+{
+ const ul=document.getElementById('newslist'),box=document.getElementById('newsbox'),hint=document.getElementById('newshint');
+ const fit=()=>{const li=ul.children;if(li.length<=6){hint.hidden=true;return}
+  ul.style.maxHeight='none';const h=li[5].offsetTop+li[5].offsetHeight-ul.offsetTop+2;ul.style.maxHeight=h+'px';tail()};
+ const tail=()=>box.classList.toggle('more',ul.scrollTop+ul.clientHeight<ul.scrollHeight-4);
+ ul.addEventListener('scroll',tail);
+ const newsRO=new ResizeObserver(fit);newsRO.observe(ul.parentElement);
+ fit();
+}
+</script>
 </body>
 </html>
