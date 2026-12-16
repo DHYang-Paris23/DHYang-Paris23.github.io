@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DH Yang · JNU</title>
-<meta name="claude:search" content="A single-page personal academic homepage for a researcher and educator in computer engineering. It has a photo and short bio at the top, then experience, key projects as illustrated cards, partners and contact links. Clean white layout with deep sea blue and tangerine accents, like an academic profile or CV website.">
+<meta name="claude:search" content="A single-page personal academic homepage for a researcher and educator in computer engineering. It has a photo and short bio at the top, then news, experience, key projects as illustrated cards, partners and contact links. Clean white layout with deep sea blue and tangerine accents, like an academic profile or CV website.">
 <meta name="description" content="Researcher & Educator at Jeju National University. 50+ IT & CT projects since 2003.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,17 +36,17 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
 @media(max-width:640px){nav b{display:none}}
 
 /* hero */
-#about{border:0;background:var(--seaBg)}
-.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+#about{border:0;padding-top:clamp(36px,5vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .photo{position:relative}
-.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--bg);box-shadow:0 12px 32px rgba(11,79,124,.18)}
-.photo span{position:absolute;right:6%;bottom:6%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--tang);border:5px solid var(--bg)}
+.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .hero h1{font-size:clamp(36px,5vw,52px);margin-bottom:6px}
 .role{font-size:18px;color:var(--sea);font-weight:500;margin:0 0 18px}
 .hero p{max-width:62ch;margin:0 0 14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btns a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--sea);text-decoration:none;font-weight:500;font-size:15px}
-.btns a:first-child{background:var(--sea);color:var(--bg)}
+.btns{gap:4px 20px}
+.btns a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;font-weight:500;font-size:15px}
+.btns a:hover{text-decoration:underline}
 .btns svg{width:18px;height:18px;fill:currentColor}
 @media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.photo{width:min(240px,70%);margin:0 auto}.hero p{margin-inline:auto}.btns{justify-content:center}}
 
@@ -55,6 +55,13 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
 .stat strong{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(36px,5vw,48px);color:var(--sea);line-height:1}
 .stat strong em{font-style:normal;color:var(--tang)}
 .stat span{color:var(--mute)}
+
+/* news */
+.news{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.news time{font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}
+.news .up{display:inline-block;margin-left:8px;font-size:13px;padding:0 8px;border-radius:999px;background:var(--tang);color:#fff;font-weight:500}
+@media(max-width:520px){.news li{grid-template-columns:1fr;gap:2px}}
 
 /* experience */
 .exp{display:grid;gap:14px}
@@ -71,7 +78,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;color:#fff}
-.thumb svg{width:34%;height:auto;opacity:.95}
+.thumb svg{width:30%;height:auto;opacity:.95}
 .thumb small{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:500;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card p{margin:0;color:var(--mute);font-size:15px}
@@ -106,6 +113,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
   <b>DH Yang</b>
   <div class="links">
    <a href="#about">About</a>
+   <a href="#news">News</a>
    <a href="#experience">Experience</a>
    <a href="#projects">Projects</a>
    <a href="#partners">Partners</a>
@@ -116,7 +124,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
 
 <section id="about">
  <div class="wrap hero">
-  <div class="photo"><img src="assets/profile.jpg" alt="DongHo Yang standing on a green hill in Jeju with a camera"><span aria-hidden="true"></span></div>
+  <div class="photo"><img src="assets/profile.jpg" alt="DongHo Yang standing on a green hill in Jeju with a camera"></div>
   <div>
    <h1>DongHo Yang <span lang="ko" style="font-size:.6em;color:var(--mute)">양동호</span></h1>
    <p class="role">Lecturer &amp; Researcher · Dept. of Computer Engineering, Jeju National University</p>
@@ -124,12 +132,22 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
    <p>I love solving real-world problems with data and technology, connecting people and communities. I focus on mentoring students, talent development and industry-academia collaboration.</p>
    <p><strong>Interests:</strong> Computer Engineering, IT·CT Convergence, SW Education</p>
    <div class="btns">
-    <a href="mailto:paris23@jejunu.ac.kr"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM5 7v.4l7 4.6 7-4.6V7zm0 2.8V17h14V9.8l-7 4.6z"/></svg>paris23@jejunu.ac.kr</a>
+    <a href="mailto:paris23@jejunu.ac.kr"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM5 7v.4l7 4.6 7-4.6V7zm0 2.8V17h14V9.8l-7 4.6z"/></svg>Email</a>
     <a href="https://github.com/DHYang-Paris23"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
     <a href="https://www.instagram.com/minimallife/"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>Instagram</a>
-    <a href="#projects">Projects</a>
    </div>
   </div>
+ </div>
+</section>
+
+<section id="news">
+ <div class="wrap">
+  <h2>News</h2>
+  <ul class="news">
+   <li><time datetime="2026-12-25">2026.12.25</time><div><strong>Global Project Co-Design Lab</strong> with VKU (Vietnam) and KMUTNB (Thailand).<span class="up">Upcoming</span></div></li>
+   <li><time datetime="2026-12-18">2026.12.18</time><div><strong>Project Lab outcome presentation</strong>, serving as anchor.<span class="up">Upcoming</span></div></li>
+   <li><time datetime="2026-11-30">2026.11.30</time><div>Published the book <strong>Computer Graphics</strong> (ISBN 979-11-87325-72-7).</div></li>
+  </ul>
  </div>
 </section>
 
