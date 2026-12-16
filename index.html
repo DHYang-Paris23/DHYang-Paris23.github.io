@@ -88,7 +88,10 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
 .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;color:#fff}
 .thumb svg{width:30%;height:auto;opacity:.95}
-.thumb .tlogo{width:68%;max-height:72%;object-fit:contain;background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.thumb.lt{background:linear-gradient(135deg,#fff 0%,color-mix(in srgb,var(--t) 16%,#fff) 100%);border-bottom:3px solid var(--t)}
+.thumb .tlogo{width:70%;max-height:70%;object-fit:contain;mix-blend-mode:multiply}
+.thumb.wide .tlogo{width:86%}
+.thumb.lt small{background:var(--t);color:#fff}
 .thumb small{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:500;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card p{margin:0;color:var(--mute);font-size:15px}
@@ -191,17 +194,17 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
   <div class="grid">
 
    <article class="card">
-    <div class="thumb" style="background:linear-gradient(135deg,#0b4f7c,#1f8a8a)"><img class="tlogo" src="assets/projects/world-friends.jpg" alt="World Friends Korea logo"><small>2022 – 2026</small></div>
+    <div class="thumb lt" style="--t:#1f8a8a"><img class="tlogo" src="assets/projects/world-friends.jpg" alt="World Friends Korea logo"><small>2022 – 2026</small></div>
     <div class="body"><h3>World Friends IT Volunteers</h3><p>JNU student teams dispatched abroad for ICT education and service: planning, team selection, overseas dispatch and reporting.</p><div class="tags"><span>MSIT · NIA</span><span>Global</span></div></div>
    </article>
 
    <article class="card">
-    <div class="thumb" style="background:linear-gradient(135deg,#0b4f7c,#3a6fd8)"><img class="tlogo" src="assets/projects/jnu-sw.png" alt="JNU Software Convergence Education Institute logo"><small>2018 – 2024</small></div>
+    <div class="thumb lt" style="--t:#3a6fd8"><img class="tlogo" src="assets/projects/jnu-sw.png" alt="JNU Software Convergence Education Institute logo"><small>2018 – 2024</small></div>
     <div class="body"><h3>National Program of Excellence in Software</h3><p>Transforming JNU into a software-oriented university: program planning, industry curricula, global co-op and student startups.</p><div class="tags"><span>MSIT · IITP</span><span>SW Education</span></div></div>
    </article>
 
    <article class="card">
-    <div class="thumb" style="background:linear-gradient(135deg,#d96a10,#f0a43a)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="18" width="44" height="30" rx="4"/><path d="M22 48v6M42 48v6M18 54h28M22 30l6 6-6 6M32 42h10"/></svg><small>2025</small></div>
+    <div class="thumb lt wide" style="--t:#f0a43a"><img class="tlogo" src="assets/projects/jnu-rise.png" alt="JNU RISE logo"><small>2025</small></div>
     <div class="body"><h3>Regional Innovation System &amp; Education</h3><p>Regional innovation program linking JNU education with Jeju's local industry and communities.</p><div class="tags"><span>NRF · JEJU</span><span>RISE</span></div></div>
    </article>
 
