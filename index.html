@@ -102,6 +102,8 @@ tr:last-child td{border-bottom:0}
 td:first-child{white-space:nowrap;color:var(--sea);font-weight:500}
 
 /* partners */
+.pgroup{font-size:16px;color:var(--mute);margin:26px 0 12px}
+.pgroup:first-of-type{margin-top:0}
 .partners{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
 .logo-tile{margin:0;padding:18px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:120px}
 .logo-tile img{max-height:48px;max-width:100%;object-fit:contain}
@@ -219,6 +221,10 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
 <section id="partners">
  <div class="wrap">
   <h2>Partners</h2>
+  
+  <!-- How to add a partner: copy one <figure> line, change the name and description,
+       and upload the logo as assets/logos/<file>.png (if there is no logo file, the name is shown). -->
+  <h3 class="pgroup">Government &amp; public agencies</h3>
   <div class="partners">
    <figure class="logo-tile"><img src="assets/logos/msit.png" alt="MSIT logo" onerror="this.remove()"><figcaption><b>MSIT</b><small>Ministry of Science and ICT</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/nipa.png" alt="NIPA logo" onerror="this.remove()"><figcaption><b>NIPA</b><small>National IT Industry Promotion Agency</small></figcaption></figure>
@@ -227,6 +233,20 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
    <figure class="logo-tile"><img src="assets/logos/kofac.png" alt="KOFAC logo" onerror="this.remove()"><figcaption><b>KOFAC</b><small>Korea Foundation for the Advancement of Science &amp; Creativity</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/nrf.png" alt="NRF logo" onerror="this.remove()"><figcaption><b>NRF</b><small>National Research Foundation of Korea</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/kocca.png" alt="KOCCA logo" onerror="this.remove()"><figcaption><b>KOCCA</b><small>Korea Creative Content Agency</small></figcaption></figure>
+  </div>
+  <h3 class="pgroup">Universities</h3>
+  <div class="partners">
+   <figure class="logo-tile"><img src="assets/logos/vku.png" alt="VKU logo" onerror="this.remove()"><figcaption><b>VKU</b><small>Vietnam-Korea University of ICT, Vietnam</small></figcaption></figure>
+   <figure class="logo-tile"><img src="assets/logos/kmutnb.png" alt="KMUTNB logo" onerror="this.remove()"><figcaption><b>KMUTNB</b><small>King Mongkut's University of Technology North Bangkok, Thailand</small></figcaption></figure>
+   <figure class="logo-tile"><img src="assets/logos/soongsil.png" alt="Soongsil Univ. logo" onerror="this.remove()"><figcaption><b>Soongsil Univ.</b><small>Seoul, Korea</small></figcaption></figure>
+   <figure class="logo-tile"><img src="assets/logos/chosun.png" alt="Chosun Univ. logo" onerror="this.remove()"><figcaption><b>Chosun Univ.</b><small>Gwangju, Korea</small></figcaption></figure>
+   <figure class="logo-tile"><img src="assets/logos/dongguk.png" alt="Dongguk Univ. logo" onerror="this.remove()"><figcaption><b>Dongguk Univ.</b><small>Seoul, Korea</small></figcaption></figure>
+  </div>
+  <h3 class="pgroup">Companies &amp; organizations</h3>
+  <div class="partners">
+   <figure class="logo-tile"><img src="assets/logos/kakao.png" alt="Kakao logo" onerror="this.remove()"><figcaption><b>Kakao</b><small>IT company, Korea</small></figcaption></figure>
+   <figure class="logo-tile"><img src="assets/logos/jdc.png" alt="JDC logo" onerror="this.remove()"><figcaption><b>JDC</b><small>Jeju Free International City Development Center</small></figcaption></figure>
+   <figure class="logo-tile"><img src="assets/logos/elline.png" alt="Elline logo" onerror="this.remove()"><figcaption><b>Elline</b><small>Company, Korea</small></figcaption></figure>
   </div>
  </div>
 </section>
