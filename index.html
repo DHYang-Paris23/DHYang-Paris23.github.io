@@ -88,8 +88,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
 .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;color:#fff}
 .thumb svg{width:30%;height:auto;opacity:.95}
-.thumb.logo{background:#fff;border-bottom:1px solid var(--line)}
-.thumb.logo img{width:72%;max-height:78%;object-fit:contain}
+.thumb .tlogo{width:52%;max-height:62%;object-fit:contain;background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .thumb small{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:500;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card p{margin:0;color:var(--mute);font-size:15px}
@@ -192,7 +191,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
   <div class="grid">
 
    <article class="card">
-    <div class="thumb logo"><img src="assets/projects/world-friends.jpg" alt="World Friends Korea logo"><small>2022 – 2026</small></div>
+    <div class="thumb" style="background:linear-gradient(135deg,#0b4f7c,#1f8a8a)"><img class="tlogo" src="assets/projects/world-friends.jpg" alt="World Friends Korea logo"><small>2022 – 2026</small></div>
     <div class="body"><h3>World Friends IT Volunteers</h3><p>JNU student teams dispatched abroad for ICT education and service: planning, team selection, overseas dispatch and reporting.</p><div class="tags"><span>MSIT · NIA</span><span>Global</span></div></div>
    </article>
 
