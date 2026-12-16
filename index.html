@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DH Yang · JNU</title>
+<meta name="claude:search" content="A single-page personal academic homepage for a researcher and educator in computer engineering. It has a photo and short bio at the top, then experience, key projects as illustrated cards, partners and contact links. Clean white layout with deep sea blue and tangerine accents, like an academic profile or CV website.">
+<meta name="description" content="Researcher & Educator at Jeju National University. 50+ IT & CT projects since 2003.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#121a24,#e8eef5);--mute:light-dark(#5a6573,#9fb0c2);
+ --sea:light-dark(#0b4f7c,#6fb6e6);--seaBg:light-dark(#eaf3f9,#10233a);--tang:#f08a24;--line:light-dark(#e3e8ee,#1f3048);--card:light-dark(#ffffff,#111e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--sea)}
+img{max-width:100%}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:28px}
+h3{font-size:19px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,4vw)}
+section{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:Spectral,Georgia,serif;font-size:20px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap;padding:8px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--sea)}
+@media(max-width:640px){nav b{display:none}}
+
+/* hero */
+#about{border:0;background:var(--seaBg)}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photo{position:relative}
+.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--bg);box-shadow:0 12px 32px rgba(11,79,124,.18)}
+.photo span{position:absolute;right:6%;bottom:6%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--tang);border:5px solid var(--bg)}
+.hero h1{font-size:clamp(36px,5vw,52px);margin-bottom:6px}
+.role{font-size:18px;color:var(--sea);font-weight:500;margin:0 0 18px}
+.hero p{max-width:62ch;margin:0 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btns a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--sea);text-decoration:none;font-weight:500;font-size:15px}
+.btns a:first-child{background:var(--sea);color:var(--bg)}
+.btns svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.photo{width:min(240px,70%);margin:0 auto}.hero p{margin-inline:auto}.btns{justify-content:center}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.stat strong{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(36px,5vw,48px);color:var(--sea);line-height:1}
+.stat strong em{font-style:normal;color:var(--tang)}
+.stat span{color:var(--mute)}
+
+/* experience */
+.exp{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.logo{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff;background:var(--sea)}
+.logo.alt{background:#5a6573}
+.job p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.when{font-size:14px;font-weight:500;color:var(--sea);white-space:nowrap}
+.job.now{border-color:var(--tang)}
+.job.now .when{color:var(--tang)}
+@media(max-width:560px){.job{grid-template-columns:48px minmax(0,1fr)}.logo{width:48px;height:48px}.when{grid-column:2;grid-row:1;margin-bottom:-12px}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;color:#fff}
+.thumb svg{width:34%;height:auto;opacity:.95}
+.thumb small{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:500;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--seaBg);color:var(--sea);font-weight:500}
+.more{margin-top:28px}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:14px}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;color:var(--sea);font-weight:500}
+
+/* partners */
+.partners{display:flex;flex-wrap:wrap;gap:12px}
+.partners span{padding:10px 18px;border-radius:12px;border:1px solid var(--line);font-weight:600;letter-spacing:.02em;background:var(--card)}
+.partners small{display:block;font-weight:400;color:var(--mute);font-size:13px;letter-spacing:0}
+
+/* contact */
+#contact{background:var(--sea);color:#fff;border:0}
+#contact h2{color:#fff}
+#contact a{color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:17px}
+footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
+:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <b>DH Yang</b>
+  <div class="links">
+   <a href="#about">About</a>
+   <a href="#experience">Experience</a>
+   <a href="#projects">Projects</a>
+   <a href="#partners">Partners</a>
+   <a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<section id="about">
+ <div class="wrap hero">
+  <div class="photo"><img src="assets/profile.jpg" alt="Dongho Yang standing on a green hill in Jeju with a camera"><span aria-hidden="true"></span></div>
+  <div>
+   <h1>Dongho Yang</h1>
+   <p class="role">Researcher &amp; Educator · Jeju National University</p>
+   <p>I love solving real-world problems with data and technology, connecting people and communities.</p>
+   <p>Since 2003 I have planned and run 50+ IT &amp; CT projects with national partners, from ubiquitous middleware and AR tourism content to software-centered university programs, overseas IT volunteering and regional innovation. Today I teach in the Dept. of Computer Engineering at JNU and mentor students toward careers in software.</p>
+   <p><strong>Research interests:</strong> Computer Engineering, IT·CT Convergence</p>
+   <div class="btns">
+    <a href="mailto:paris23@jejunu.ac.kr"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM5 7v.4l7 4.6 7-4.6V7zm0 2.8V17h14V9.8l-7 4.6z"/></svg>paris23@jejunu.ac.kr</a>
+    <a href="https://github.com/DHYang-Paris23"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+    <a href="https://www.instagram.com/minimallife/"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>Instagram</a>
+    <a href="#projects">Projects</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section aria-label="At a glance">
+ <div class="wrap stats">
+  <div class="stat"><strong>2003<em>~</em></strong><span>Working in IT &amp; CT</span></div>
+  <div class="stat"><strong>50<em>+</em></strong><span>IT &amp; CT projects</span></div>
+  <div class="stat"><strong>7</strong><span>National partner agencies</span></div>
+  <div class="stat"><strong>2002<em>~</em></strong><span>Teaching at JNU</span></div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <div class="exp">
+   <div class="job now"><div class="logo">JNU</div><div><h3>Lecturer</h3><p>JNU, Dept. of Computer Engineering</p></div><div class="when">2025 – Present</div></div>
+   <div class="job"><div class="logo">JNU</div><div><h3>Head of Planning &amp; Operations</h3><p>JNU, IoT Innovation Convergence University</p></div><div class="when">2024</div></div>
+   <div class="job"><div class="logo">JNU</div><div><h3>Research Professor</h3><p>JNU, National Program of Excellence in Software</p></div><div class="when">2018 – 2024</div></div>
+   <div class="job"><div class="logo">IACF</div><div><h3>Full-time Researcher</h3><p>JNU Industry-Academic Cooperation Foundation</p></div><div class="when">2013 – 2018</div></div>
+   <div class="job"><div class="logo">JNU</div><div><h3>Researcher</h3><p>JNU, National R&amp;D projects</p></div><div class="when">2006 – 2013</div></div>
+   <div class="job"><div class="logo">JNU</div><div><h3>Part-time Lecturer</h3><p>JNU</p></div><div class="when">2002 – 2024</div></div>
+   <div class="job"><div class="logo alt">SI</div><div><h3>Developer</h3><p>SI companies</p></div><div class="when">2002 – 2008</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <h2>Key projects</h2>
+  <div class="grid">
+
+   <article class="card">
+    <div class="thumb" style="background:linear-gradient(135deg,#0b4f7c,#1f8a8a)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c7 7 7 37 0 44M32 10c-7 7-7 37 0 44"/></svg><small>2022 – 2026</small></div>
+    <div class="body"><h3>World Friends IT Volunteers</h3><p>JNU student teams dispatched abroad for ICT education and service: planning, team selection, overseas dispatch and reporting.</p><div class="tags"><span>MSIT · NIA</span><span>Global</span></div></div>
+   </article>
+
+   <article class="card">
+    <div class="thumb" style="background:linear-gradient(135deg,#0b4f7c,#3a6fd8)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M8 24 32 12l24 12-24 12z"/><path d="M18 29v12c8 6 20 6 28 0V29M56 24v14"/></svg><small>2018 – 2024</small></div>
+    <div class="body"><h3>National Program of Excellence in Software</h3><p>Transforming JNU into a software-oriented university: program planning, industry curricula, global co-op and student startups.</p><div class="tags"><span>MSIT · IITP</span><span>SW Education</span></div></div>
+   </article>
+
+   <article class="card">
+    <div class="thumb" style="background:linear-gradient(135deg,#d96a10,#f0a43a)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="18" width="44" height="30" rx="4"/><path d="M22 48v6M42 48v6M18 54h28M22 30l6 6-6 6M32 42h10"/></svg><small>2025</small></div>
+    <div class="body"><h3>Regional Innovation System &amp; Education</h3><p>Regional innovation program linking JNU education with Jeju's local industry and communities.</p><div class="tags"><span>NRF · JEJU</span><span>RISE</span></div></div>
+   </article>
+
+   <article class="card">
+    <div class="thumb" style="background:linear-gradient(135deg,#1f6f5c,#2fa38a)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="20" y="20" width="24" height="24" rx="3"/><path d="M26 20v-8M38 20v-8M26 52v-8M38 52v-8M20 26h-8M20 38h-8M52 26h-8M52 38h-8"/></svg><small>2024</small></div>
+    <div class="body"><h3>IoT Innovation Convergence University</h3><p>Inter-university IoT convergence program: program planning, organization setup and a new convergence major.</p><div class="tags"><span>MOE · NRF</span><span>IoT</span></div></div>
+   </article>
+
+   <article class="card">
+    <div class="thumb" style="background:linear-gradient(135deg,#0b4f7c,#2b9ad0)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M8 46c8-14 14-20 24-28 10 8 16 14 24 28z"/><path d="M8 52c6-3 10-3 16 0s10 3 16 0 10-3 16 0"/></svg><small>2013 – 2017</small></div>
+    <div class="body"><h3>Tourism-Convergence SW Talent Program</h3><p>Creative talent program combining tourism business and software, run as linked and double majors.</p><div class="tags"><span>MSIT · NIPA</span><span>Tourism × SW</span></div></div>
+   </article>
+
+   <article class="card">
+    <div class="thumb" style="background:linear-gradient(135deg,#5b3f8f,#8a6fd0)"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="18" y="8" width="28" height="48" rx="5"/><path d="M26 26l6-6 6 6-6 6zM32 32v10M28 50h8"/></svg><small>2010 – 2017</small></div>
+    <div class="body"><h3>AR Tourism Content Systems</h3><p>National R&amp;D series building augmented-reality tourism and theme-park content platforms for Jeju.</p><div class="tags"><span>MOTIE · KIAT</span><span>AR</span></div></div>
+   </article>
+
+  </div>
+
+  <div class="more">
+   <h3 style="margin-bottom:14px">All key projects</h3>
+   <div class="table">
+    <table>
+     <thead><tr><th>Period</th><th>Project</th><th>Funder</th></tr></thead>
+     <tbody>
+      <tr><td>2025</td><td>Regional Innovation System &amp; Education</td><td>NRF · JEJU</td></tr>
+      <tr><td>2024</td><td>IoT Innovation Convergence University</td><td>MOE · NRF</td></tr>
+      <tr><td>2022 – 2026</td><td>World Friends IT Volunteers</td><td>MSIT · NIA</td></tr>
+      <tr><td>2022 – 2023</td><td>SW Value-Spreading for Island Schools</td><td>Kakao · JDC</td></tr>
+      <tr><td>2018 – 2024</td><td>National Program of Excellence in Software</td><td>MSIT · IITP</td></tr>
+      <tr><td>2015 – 2016</td><td>Employment-Contract SW Master's Program</td><td>MSIT · IITP</td></tr>
+      <tr><td>2013 – 2017</td><td>Tourism-Convergence SW Talent Program</td><td>MSIT · NIPA</td></tr>
+      <tr><td>2015 – 2018</td><td>Jeju Traditional Culture Product Upgrade</td><td>MOTIE · KIAT</td></tr>
+      <tr><td>2010 – 2017</td><td>AR Tourism Content Systems</td><td>MOTIE · KIAT</td></tr>
+      <tr><td>2006 – 2011</td><td>Intelligent Middleware for U-Jeju</td><td>KOTEF</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="partners">
+ <div class="wrap">
+  <h2>Partners</h2>
+  <div class="partners">
+   <span>MSIT<small>Ministry of Science and ICT</small></span>
+   <span>NIPA<small>National IT Industry Promotion Agency</small></span>
+   <span>IITP<small>Institute of Information &amp; Communications Technology Planning &amp; Evaluation</small></span>
+   <span>NIA<small>National Information Society Agency</small></span>
+   <span>KOFAC<small>Korea Foundation for the Advancement of Science &amp; Creativity</small></span>
+   <span>NRF<small>National Research Foundation of Korea</small></span>
+   <span>KOCCA<small>Korea Creative Content Agency</small></span>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <div class="contact">
+   <span>Email: <a href="mailto:paris23@jejunu.ac.kr">paris23@jejunu.ac.kr</a></span>
+   <span>GitHub: <a href="https://github.com/DHYang-Paris23">DHYang-Paris23</a></span>
+   <span>Instagram: <a href="https://www.instagram.com/minimallife/">@minimallife</a></span>
+   <span>Jeju National University, Jeju, Korea</span>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Dongho Yang · Built with GitHub Pages</footer>
+</body>
+</html>
