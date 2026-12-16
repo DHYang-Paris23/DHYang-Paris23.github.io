@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DH Yang · JNU</title>
-<meta name="claude:search" content="A single-page personal academic homepage for a researcher and educator in computer engineering. It has a photo and short bio at the top, then news, key projects as illustrated cards, partners and contact links. Clean white layout with deep sea blue and tangerine accents, like an academic profile or CV website.">
+<meta name="claude:search" content="A single-page personal academic homepage for a researcher and educator in computer engineering. It has a photo and short bio at the top, then news, key projects as illustrated cards, collaborations, awards and contact links. Clean white layout with deep sea blue and tangerine accents, like an academic profile or CV website.">
 <meta name="description" content="Researcher & Educator at Jeju National University. 50+ IT & CT projects since 2003.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +111,11 @@ td:first-child{white-space:nowrap;color:var(--sea);font-weight:500}
 .logo-tile small{display:block;color:#5a6573;font-size:13px;line-height:1.3}
 .logo-tile img+figcaption b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+.empty{min-height:120px}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.awards time{font-weight:600;color:var(--sea)}
+
 /* contact */
 #contact{background:var(--sea);color:#fff;border:0}
 #contact h2{color:#fff}
@@ -129,7 +134,8 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
    <a href="#about">About</a>
    <a href="#news">News</a>
    <a href="#projects">Projects</a>
-   <a href="#partners">Partners</a>
+   <a href="#partners">Collaborations</a>
+   <a href="#awards">Awards</a>
    <a href="#contact">Contact</a>
   </div>
  </div>
@@ -220,11 +226,11 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
 
 <section id="partners">
  <div class="wrap">
-  <h2>Partners</h2>
+  <h2>Collaborations</h2>
   
   <!-- How to add a partner: copy one <figure> line, change the name and description,
        and upload the logo as assets/logos/<file>.png (if there is no logo file, the name is shown). -->
-  <h3 class="pgroup">Government &amp; public agencies</h3>
+  <h3 class="pgroup">Funding agencies</h3>
   <div class="partners">
    <figure class="logo-tile"><img src="assets/logos/msit.png" alt="MSIT logo" onerror="this.remove()"><figcaption><b>MSIT</b><small>Ministry of Science and ICT</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/nipa.png" alt="NIPA logo" onerror="this.remove()"><figcaption><b>NIPA</b><small>National IT Industry Promotion Agency</small></figcaption></figure>
@@ -234,7 +240,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
    <figure class="logo-tile"><img src="assets/logos/nrf.png" alt="NRF logo" onerror="this.remove()"><figcaption><b>NRF</b><small>National Research Foundation of Korea</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/kocca.png" alt="KOCCA logo" onerror="this.remove()"><figcaption><b>KOCCA</b><small>Korea Creative Content Agency</small></figcaption></figure>
   </div>
-  <h3 class="pgroup">Universities</h3>
+  <h3 class="pgroup">Partner universities</h3>
   <div class="partners">
    <figure class="logo-tile"><img src="assets/logos/vku.png" alt="VKU logo" onerror="this.remove()"><figcaption><b>VKU</b><small>Vietnam-Korea University of ICT, Vietnam</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/kmutnb.png" alt="KMUTNB logo" onerror="this.remove()"><figcaption><b>KMUTNB</b><small>King Mongkut's University of Technology North Bangkok, Thailand</small></figcaption></figure>
@@ -242,12 +248,21 @@ footer{padding:20px 0;font-size:13px;color:var(--mute);text-align:center}
    <figure class="logo-tile"><img src="assets/logos/chosun.png" alt="Chosun Univ. logo" onerror="this.remove()"><figcaption><b>Chosun Univ.</b><small>Gwangju, Korea</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/dongguk.png" alt="Dongguk Univ. logo" onerror="this.remove()"><figcaption><b>Dongguk Univ.</b><small>Seoul, Korea</small></figcaption></figure>
   </div>
-  <h3 class="pgroup">Companies &amp; organizations</h3>
+  <h3 class="pgroup">Industry &amp; public partners</h3>
   <div class="partners">
    <figure class="logo-tile"><img src="assets/logos/kakao.png" alt="Kakao logo" onerror="this.remove()"><figcaption><b>Kakao</b><small>IT company, Korea</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/jdc.png" alt="JDC logo" onerror="this.remove()"><figcaption><b>JDC</b><small>Jeju Free International City Development Center</small></figcaption></figure>
    <figure class="logo-tile"><img src="assets/logos/elline.png" alt="Elline logo" onerror="this.remove()"><figcaption><b>Elline</b><small>Company, Korea</small></figcaption></figure>
   </div>
+ </div>
+</section>
+
+<section id="awards">
+ <div class="wrap">
+  <h2>Awards &amp; Honors</h2>
+  <!-- Add awards here, one per line, e.g.
+  <ul class="awards"><li><time>2026</time><div><strong>Award name</strong>, Organization</div></li></ul> -->
+  <div class="empty"></div>
  </div>
 </section>
 
